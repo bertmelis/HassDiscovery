@@ -27,7 +27,7 @@ the LICENSE file.
 #include <cstring>
 #include <ArduinoJson.h>
 
-#include "HassDAbbreviations.h"
+#include "../HassDAbbreviations.h"
 
 namespace HassDiscovery {
 
