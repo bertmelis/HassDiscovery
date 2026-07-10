@@ -1,2 +1,5 @@
 .pio
 .vscode
+build
+src/ArduinoJson
+test/unity
