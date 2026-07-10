@@ -1,0 +1,22 @@
+name: Test with Valgrind
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y valgrind g++ make curl
+      
+      - name: Set up test environment
+        run: |
+          chmod +x setup_test.sh
+          ./setup_test.sh
+      
+      - name: Build and run tests with Valgrind
+        run: make valgrind-test
