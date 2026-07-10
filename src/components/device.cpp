@@ -155,6 +155,7 @@ bool Device::_serializePayload() {
       _payloadSize = 0;
       return false;
     }
+    _payload = newBuffer;
   }
 
   // serialize
