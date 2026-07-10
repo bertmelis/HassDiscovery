@@ -1,4 +1,6 @@
 #!/bin/bash
+set -euo pipefail
+
 # Setup script for testing dependencies (Unity framework and ArduinoJson)
 
 UNITY_DIR="test/unity"
@@ -7,6 +9,20 @@ UNITY_VERSION="2.6.0"
 ARDUINO_JSON_VERSION="v7.0.4"
 
 echo "Setting up testing dependencies..."
+
+# Ensure required commands are available for dependency download
+required_commands=(curl)
+missing_commands=()
+for cmd in "${required_commands[@]}"; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        missing_commands+=("$cmd")
+    fi
+done
+if [ ${#missing_commands[@]} -ne 0 ]; then
+    echo "✗ Missing required command(s): ${missing_commands[*]}"
+    echo "Install the missing command(s) and rerun ./setup_test.sh"
+    exit 1
+fi
 
 # Create directory structure
 mkdir -p "$UNITY_DIR/src"
