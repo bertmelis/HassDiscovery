@@ -33,8 +33,7 @@ VALGRIND = valgrind
 VALGRIND_FLAGS = --leak-check=full \
                  --show-leak-kinds=all \
                  --track-origins=yes \
-                 --error-exitcode=1 \
-                 --log-file=$(BUILD_DIR)/valgrind_%p.log
+                 --error-exitcode=1
 
 # Static analysis
 CPPCHECK = cppcheck
@@ -106,10 +105,7 @@ valgrind-test: $(TEST_EXECS)
 		echo "Running with Valgrind: $$test"; \
 		echo "========================================"; \
 		$(VALGRIND) $(VALGRIND_FLAGS) $$test; \
-	done
-	@echo ""
-	@echo "Valgrind logs:"
-	@ls -lh $(BUILD_DIR)/valgrind_*.log 2>/dev/null || echo "No valgrind logs found"
+		done
 
 # Run static analysis with cppcheck
 cppcheck:
